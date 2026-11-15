@@ -1,5 +1,5 @@
 <template>
-	<component :is="`h${item.depth + 1}`">
+	<component class="heading" :is="`h${item.depth + 1}`">
 		<RenderList :items="item.children" />
 	</component>
 </template>
@@ -9,3 +9,8 @@ import RenderList from "../render-list.vue";
 
 const { item } = defineProps<{ item: Heading }>();
 </script>
+<style scoped>
+.heading {
+	margin-top: 1.2em;
+}
+</style>

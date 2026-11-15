@@ -98,7 +98,7 @@ pre li {
 	color: #fff;
 	/* margin: 0 -2px; */
 	padding: 1px 10px;
-	border-left: 2px inset #08f;
+	border-left: 2px inset var(--star-ui-primary-color);
 	left: -2px;
 	/*overflow: auto;*/
 	/*white-space: pre-wrap;*/

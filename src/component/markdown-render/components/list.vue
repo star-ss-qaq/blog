@@ -16,10 +16,13 @@ ul,
 ol {
 	margin-left: 2em;
 	background-color: rgba(0, 0, 0, 0.2);
-	border-left: 2px inset #0f0;
-	padding-left: 20px;
+	border-left: 2px inset var(--star-ui-primary-color);
+	padding-left: 2em;
 }
 li {
 	padding: 0.2em 0.5em;
+}
+li:deep(p) {
+	margin: 0;
 }
 </style>

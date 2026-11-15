@@ -1,2 +1,2 @@
-export { Tag } from "./tag.ts";
-export { Article } from "./article.ts";
+export type { Tag } from "./tag.ts";
+export type { Article } from "./article.ts";
