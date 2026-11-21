@@ -5,7 +5,7 @@ import { tag } from "./tag.ts";
 import { articleToTag } from "./article-to-tag.ts";
 
 export const db = SFSideSwitch({
-	server: new SFDB(
+	server: await SFDB.create(
 		{
 			database: {
 				default: {

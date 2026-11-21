@@ -17,7 +17,7 @@ export class Route {
 	public!: PublicRoute;
 
 	@Inject()
-	@SubRoute('admin')
+	@SubRoute("admin")
 	admin!: AdminRoute;
 
 	@Get("/essay/list/:page")
