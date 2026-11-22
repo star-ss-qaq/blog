@@ -29,14 +29,6 @@ const buildAt = process.env.BUILD_AT;
 <style scoped>
 .app-main {
 	height: 100%;
-	background: linear-gradient(
-			180deg,
-			#030718 0%,
-			#0a1b45 35%,
-			#2a1f5c 70%,
-			#5e2f71 100%
-		)
-		no-repeat;
 	overflow: auto;
 }
 :deep(.su-page--header) {

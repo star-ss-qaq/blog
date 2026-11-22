@@ -9,7 +9,7 @@ const packageInfo = JSON.parse(readFileSync("./package.json", "utf8"));
 const version = packageInfo.version;
 
 export default defineConfig({
-	plugin: [SFWebPlugin(), SFWebVuePlugin()],
+	plugin: [SFWebPlugin({ htmlPath: "./index.html" }), SFWebVuePlugin()],
 	resolve: {
 		tsconfigPaths: true,
 	},

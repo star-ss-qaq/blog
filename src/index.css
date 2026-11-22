@@ -32,3 +32,21 @@ sf-route {
 		--g-width: 100%;
 	}
 }
+body {
+	background: linear-gradient(
+			180deg,
+			#030718 0%,
+			#0a1b45 35%,
+			#2a1f5c 70%,
+			#5e2f71 100%
+		)
+		no-repeat;
+}
+
+#star-bg {
+	position: fixed;
+	top: 0;
+	left: 0;
+	width: 100vw;
+	height: 100vh;
+}
