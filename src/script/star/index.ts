@@ -20,3 +20,8 @@ function createStar() {
 	drawer = new Drawer(initObj());
 }
 window.addEventListener("load", createStar);
+let t: NodeJS.Timeout;
+window.addEventListener("resize", () => {
+	clearTimeout(t);
+	t = setTimeout(createStar, 500);
+});
