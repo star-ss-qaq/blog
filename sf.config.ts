@@ -9,7 +9,25 @@ const packageInfo = JSON.parse(readFileSync("./package.json", "utf8"));
 const version = packageInfo.version;
 
 export default defineConfig({
-	plugin: [SFWebPlugin({ htmlPath: "./index.html" }), SFWebVuePlugin()],
+	plugin: [
+		SFWebPlugin({
+			htmlPath: "./index.html",
+			devServer: {
+				instances: [
+					{
+						prefix: "/sucs/",
+						package: "../starweb-user-center/server/dist/web/.unpack",
+						loader: "WorkerThread",
+						env: {
+							SQLITE_FILE: "../starweb-user-center/server/db.sqlite",
+							NODE_ENV: "",
+						},
+					},
+				],
+			},
+		}),
+		SFWebVuePlugin(),
+	],
 	resolve: {
 		tsconfigPaths: true,
 	},
@@ -18,5 +36,6 @@ export default defineConfig({
 		"process.env.BUILD_AT": JSON.stringify(
 			dayjs().format("YYYY-MM-DD HH:mm:ss"),
 		),
+		"process.env.SUCS_URL": JSON.stringify(process.env.SUCS_URL),
 	},
 });

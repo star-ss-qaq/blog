@@ -10,7 +10,11 @@ import { Inject } from "@thestarweb/star-framework-di";
 import { VueRender } from "@thestarweb/star-framework-app-web-vue";
 import { PublicRoute } from "./public/index.js";
 import { AdminRoute } from "./admin/index.js";
+import Global from "@/view/global.vue";
 
+@Layout(new VueRender(() => Global), undefined, {
+	handleSelfData: (data) => (data?.code === 401 ? { code: data.code } : {}),
+})
 export class Route {
 	@Inject()
 	@SubRoute("")
