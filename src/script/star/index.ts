@@ -9,7 +9,7 @@ function initObj() {
 	for (let i = 0; i < t; i++) {
 		objs.push(new Star());
 	}
-	for (let i = 0; i < window.innerWidth / 200; i++) {
+	for (let i = 0; i < Math.max(5, window.innerWidth / 200); i++) {
 		objs.push(new Meteor());
 	}
 	return objs;
