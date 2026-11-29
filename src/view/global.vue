@@ -9,7 +9,7 @@ import type { LoginInfo } from "@thestarweb/star-web-user-center-sdk";
 import Block from "@/component/block.vue";
 const { code } = defineProps<{ code?: number }>();
 
-const user = shallowRef<null | LoginInfo>(null);
+const user = shallowRef<null | undefined | LoginInfo>(null);
 provide("user", user);
 
 onMounted(

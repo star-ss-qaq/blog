@@ -1,6 +1,7 @@
 import { SFWebPlugin } from "@thestarweb/star-framework-app-web";
 import { SFWebVuePlugin } from "@thestarweb/star-framework-app-web-vue";
 import { defineConfig } from "@thestarweb/star-framework-cli";
+import { SUCSDK_Plugin } from "@thestarweb/star-web-user-center-sdk";
 import dayjs from "dayjs";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
@@ -27,6 +28,7 @@ export default defineConfig({
 			},
 		}),
 		SFWebVuePlugin(),
+		SUCSDK_Plugin(),
 	],
 	resolve: {
 		tsconfigPaths: true,

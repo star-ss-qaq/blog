@@ -3,8 +3,10 @@ import { Article } from "@/database/article";
 import { Body, Post, Query, View } from "@thestarweb/star-framework-app-web";
 import { VueRender } from "@thestarweb/star-framework-app-web-vue";
 import { Or } from "@thestarweb/star-framework-db";
+import { RequireLogin } from "@thestarweb/star-web-user-center-sdk";
 
 export class ArticleManageRoute {
+	@RequireLogin("article.create")
 	@View("edit", new VueRender(() => import("@/view/admin/edit-article.vue")))
 	async edit(@Query("id") id?: number) {
 		if (id) {
@@ -24,6 +26,7 @@ export class ArticleManageRoute {
 	// list() {
 	// 	//
 	// }
+	@RequireLogin("article.create")
 	@Post("save")
 	async save(
 		@Body()
@@ -53,9 +56,10 @@ export class ArticleManageRoute {
 					.update("article")
 					.set({
 						...data,
-					}).set({
+					})
+					.set({
 						updateBy: uid,
-						updateTime: new Date()
+						updateTime: new Date(),
 					})
 					.where("id", id),
 				tagToDel.length > 0
