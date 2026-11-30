@@ -6,7 +6,7 @@
 	"private": true,
 	"scripts": {
 		"dev": "dotenv run -f .env -- npx sf-cli dev --type sf-web:server",
-		"build": "sf-cli build"
+		"build": "dotenv run -f .env.build -- npx sf-cli build"
 	},
 	"dependencies": {
 		"@deepkit/type": "^1.0.19",

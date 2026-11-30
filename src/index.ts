@@ -8,7 +8,11 @@ import { ApplyUserFun } from "@thestarweb/star-web-user-center-sdk";
 import { permissions } from "./const/p.js";
 // import "../scripts/handle-old-data.js";
 
-@ApplyUserFun("blog", permissions, ["http://127.0.0.1:3000/"])
+@ApplyUserFun(
+	process.env.SYSTEM_NAME || "blog",
+	permissions,
+	process.env.LOCAL_URL?.split(";") || ["http://127.0.0.1:3000/"],
+)
 export default class App {
 	@Inject()
 	@SubRoute("/")
