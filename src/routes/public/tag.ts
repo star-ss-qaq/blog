@@ -24,6 +24,7 @@ export class TagRoute {
 					.on("article.id", "articleToTag.articleId")
 					.addSelect("article.id", "article.title", "article.time")
 					.where("articleToTag.tagId", tag.id)
+					.orderBy("article.id", "DESC")
 					.page(page, 20)),
 			};
 		}
@@ -53,8 +54,8 @@ export class TagRoute {
 		return await this._query(tag, page);
 	}
 
-	@Get('all')
-	async all(){
-		return await db.select('tag').addSelect('id','name','pid')
+	@Get("all")
+	async all() {
+		return await db.select("tag").addSelect("id", "name", "pid");
 	}
 }
