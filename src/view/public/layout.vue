@@ -1,5 +1,9 @@
 <template>
 	<Page :menu="menu" class="app-main">
+		<template #headerRight>
+			<span v-if="user">{{ user.username }}</span>
+			<span v-else>游客</span>
+		</template>
 		<div class="app-body">
 			<sf-route />
 		</div>
@@ -13,7 +17,10 @@
 	</Page>
 </template>
 <script lang="ts" setup>
+import { LoginInfo } from "@thestarweb/star-web-user-center-sdk";
 import { Page } from "@thestarweb/ui";
+import { inject, Ref } from "vue";
+const user = inject<Ref<null | undefined | LoginInfo>>("user");
 const menu = [
 	{
 		path: "/",

@@ -17,7 +17,4 @@ onMounted(
 		process.env.SUCS_URL &&
 		initWeb(process.env.SUCS_URL, (data) => (user.value = data?.user)),
 );
-watch(user, () => {
-	console.log(user.value);
-});
 </script>
