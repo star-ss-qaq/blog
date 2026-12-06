@@ -20,7 +20,7 @@ export default defineConfig({
 						package: "../starweb-user-center/server/dist/web/.unpack",
 						loader: "WorkerThread",
 						env: {
-							SQLITE_FILE: "../starweb-user-center/server/db.sqlite",
+							SQLITE_FILE: "../starweb-user-center/server/sucs.sqlite",
 							NODE_ENV: "",
 						},
 					},

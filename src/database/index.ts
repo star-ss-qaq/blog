@@ -3,6 +3,7 @@ import { SFDB } from "@thestarweb/star-framework-db";
 import { article } from "./article.ts";
 import { tag } from "./tag.ts";
 import { articleToTag } from "./article-to-tag.ts";
+import { comment } from "./comment.ts";
 
 export const db = SFSideSwitch({
 	server: new SFDB(
@@ -13,6 +14,7 @@ export const db = SFSideSwitch({
 						article,
 						tag,
 						articleToTag,
+						comment,
 					},
 				},
 			},

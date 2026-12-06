@@ -1,7 +1,9 @@
 import {
+	Body,
 	Get,
 	Layout,
 	Param,
+	Post,
 	SubRoute,
 	View,
 } from "@thestarweb/star-framework-app-web";
@@ -9,6 +11,7 @@ import { Inject } from "@thestarweb/star-framework-di";
 import { VueRender } from "@thestarweb/star-framework-app-web-vue";
 import { db } from "@/database/index.ts";
 import { Or } from "@thestarweb/star-framework-db";
+import { Uid } from "@thestarweb/star-web-user-center-sdk";
 
 export class ArticleRoute {
 	@View("", new VueRender(() => import("@/view/public/index.vue")))
@@ -67,16 +70,36 @@ export class ArticleRoute {
 		if (!data) {
 			throw new Error("error");
 		}
-		const tags = await db
-			.select("tag")
-			.addSelect("*")
-			.join("articleToTag")
-			.on("tag.id", "articleToTag.tagId")
-			.where("articleToTag.articleId", id);
+		const [tags, comments] = await Promise.all([
+			db
+				.select("tag")
+				.addSelect("*")
+				.join("articleToTag")
+				.on("tag.id", "articleToTag.tagId")
+				.where("articleToTag.articleId", id),
+			db
+				.select("comment")
+				.addSelect("id", "uid", "content", "time")
+				.where("articleId", id)
+				.orderBy("time", "DESC"),
+		]);
 		if (data.display !== 1) {
 			data.content = "当前内容已隐藏";
 		}
-		return { data: { ...data, tags } };
+		return { data: { ...data, tags, comments } };
+	}
+	@Post("comment")
+	async comment(
+		@Uid() uid: number,
+		@Body() { articleId, content }: { articleId: number; content: string },
+	) {
+		const { lastInsertRowid } = await db.insert("comment").data({
+			articleId,
+			uid,
+			content,
+			time: new Date(),
+		});
+		return { id: lastInsertRowid };
 	}
 
 	@View("*", new VueRender(() => import("@/view/public/404.vue")))
