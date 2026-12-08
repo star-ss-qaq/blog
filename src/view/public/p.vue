@@ -13,7 +13,7 @@
 				:key="comment.id"
 			>
 				<div class="star-ui-container comment-avatar">
-					<img src="" alt="" />
+					<img class="avatar" :src="userHandle?.getHeadImgUrl(comment.uid)" />
 				</div>
 				<Layout.Main>
 					<div class="star-ui-container comment-time">
@@ -34,20 +34,22 @@
 					评论
 				</Button>
 			</template>
-			<div v-else class="star-ui-container">需要登录才能评论</div>
+			<div v-else class="star-ui-container">
+				需要<Button @click="userHandle.openLogin()">登录</Button>才能评论
+			</div>
 		</Block>
 	</div>
 </template>
 <script lang="ts" setup>
 import Block from "@/component/block.vue";
 import { Article, Tag, Comment } from "@/database/types";
-import { useRequest, useRoute } from "@thestarweb/star-framework-app-web-vue";
+import { useRequest } from "@thestarweb/star-framework-app-web-vue";
 import MarkdownRender from "@/component/markdown-render/index.vue";
 import dayjs from "dayjs";
 import ArticleHeader from "@/component/article-header.vue";
-import { inject, Ref, ref, watch } from "vue";
+import { ref, watch } from "vue";
 import { Button, Layout } from "@thestarweb/ui";
-import { LoginInfo } from "@thestarweb/star-web-user-center-sdk";
+import { useUser, useUserHandle } from "@/utils/use/user";
 
 const { data } = defineProps<{
 	data: Article & { tags: Tag[]; comments: Comment[] };
@@ -60,7 +62,8 @@ watch(
 		comment.value = "";
 	},
 );
-const user = inject<Ref<LoginInfo>>("user");
+const user = useUser();
+const userHandle = useUserHandle();
 const request = useRequest();
 async function handleComment() {
 	if (!comment.value || !user?.value) return;
@@ -86,9 +89,10 @@ textarea {
 	width: 100%;
 }
 .comment {
-	img {
+	.avatar {
 		width: 40px;
 		height: 40px;
+		border-radius: var(--star-ui-border-radius-base);
 	}
 	.comment-time {
 		line-height: 1;

@@ -13,7 +13,9 @@ import { AdminRoute } from "./admin/index.js";
 import Global from "@/view/global.vue";
 
 @Layout(new VueRender(() => Global), undefined, {
-	handleSelfData: (data) => (data?.code === 401 ? { code: data.code } : {}),
+	handleSelfData: (data) =>
+		[401, 403].includes(data?.code) ? { code: data.code } : {},
+	handleParentData: (data) => ([401, 403].includes(data?.code) ? null : data),
 })
 export class Route {
 	@Inject()
