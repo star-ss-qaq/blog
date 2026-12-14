@@ -26,8 +26,9 @@
 <script lang="ts" setup>
 import { useUser, useUserHandle } from "@/utils/use/user";
 import { LoginInfo } from "@thestarweb/star-web-user-center-sdk";
-import { Page } from "@thestarweb/ui";
-import { inject, Ref } from "vue";
+import { Page, provideIsMobile } from "@thestarweb/ui";
+import { inject, ref, Ref } from "vue";
+
 const user = useUser();
 const userHandle = useUserHandle();
 const menu = [
@@ -48,7 +49,9 @@ const buildAt = process.env.BUILD_AT;
 	overflow: auto;
 }
 :deep(.su-page--header) {
-	padding: 0 calc((100% - var(--g-width)) / 2);
+	width: var(--g-width);
+	margin: 0 auto;
+	box-sizing: border-box;
 }
 :deep(.su-page--header a) {
 	color: #e6eaf0;
@@ -62,6 +65,7 @@ footer {
 .app-body {
 	margin: 50px auto;
 	width: var(--g-width);
+	box-sizing: border-box;
 }
 .user-info {
 	display: flex;
