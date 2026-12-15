@@ -26,20 +26,22 @@
 <script lang="ts" setup>
 import { useUser, useUserHandle } from "@/utils/use/user";
 import { LoginInfo } from "@thestarweb/star-web-user-center-sdk";
-import { Page, provideIsMobile } from "@thestarweb/ui";
+import { MenuItem, Page, provideIsMobile } from "@thestarweb/ui";
 import { inject, ref, Ref } from "vue";
 
 const user = useUser();
 const userHandle = useUserHandle();
-const menu = [
-	{
-		path: "/",
-		title: "首页",
-	},
-	{ path: "https://www.thestarweb.cn", title: "主站" },
-	{ path: "/list/1", title: "文章列表" },
-	{ path: "/tag/list/1", title: "分类列表" },
-];
+const {
+	menu = [
+		{
+			path: "/",
+			title: "首页",
+		},
+		{ path: "https://www.thestarweb.cn", title: "主站" },
+		{ path: "/list/1", title: "文章列表" },
+		{ path: "/tag/list/1", title: "分类列表" },
+	],
+} = defineProps<{ menu?: MenuItem[] }>();
 const version = process.env.VERSION;
 const buildAt = process.env.BUILD_AT;
 </script>

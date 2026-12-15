@@ -6,7 +6,7 @@ import { Or } from "@thestarweb/star-framework-db";
 import { RequireLogin } from "@thestarweb/star-web-user-center-sdk";
 
 export class ArticleManageRoute {
-	@RequireLogin("article.create")
+	@RequireLogin("admin.article.create")
 	@View("edit", new VueRender(() => import("@/view/admin/edit-article.vue")))
 	async edit(@Query("id") id?: number) {
 		if (id) {
@@ -22,11 +22,22 @@ export class ArticleManageRoute {
 		}
 		return { article: null };
 	}
-	// @View("list")
-	// list() {
-	// 	//
-	// }
-	@RequireLogin("article.create")
+	@View("list", new VueRender(() => import("@/view/admin/article/list.vue")))
+	async list(
+		@Query("page") page: number = 1,
+		@Query("pageSize") pageSize: number = 20,
+	) {
+		return {
+			...(await db
+				.select("article")
+				.addSelect("id", "title", "time", "sender")
+				.orderBy("id", "DESC")
+				.page(page, pageSize)),
+			current: page,
+			pageSize: pageSize,
+		};
+	}
+	@RequireLogin("admin.article.create")
 	@Post("save")
 	async save(
 		@Body()

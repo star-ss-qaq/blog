@@ -1,6 +1,6 @@
 {
 	"name": "@thestarweb/star-framework-template-web",
-	"version": "2.0.0-beta.6",
+	"version": "2.0.0-beta.8",
 	"description": "Star Node Framework template for web applications",
 	"main": "dist/index.js",
 	"private": true,
@@ -12,7 +12,7 @@
 		"@deepkit/type": "^1.0.19",
 		"@oxc-project/runtime": "^0.149.0",
 		"@tanstack/highlight": "^1.2.0",
-		"@thestarweb/star-framework-app-web": "^1.7.1",
+		"@thestarweb/star-framework-app-web": "^1.7.2",
 		"@thestarweb/star-framework-app-web-vue": "^1.0.12",
 		"@thestarweb/star-framework-cli": "^1.1.4",
 		"@thestarweb/star-framework-db": "^1.2.2",
